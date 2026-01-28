@@ -1,0 +1,151 @@
+Warning messages:
+1: replacing previous import ‘data.table::first’ by ‘dplyr::first’ when loading ‘SAIGE’ 
+2: replacing previous import ‘data.table::last’ by ‘dplyr::last’ when loading ‘SAIGE’ 
+3: replacing previous import ‘data.table::between’ by ‘dplyr::between’ when loading ‘SAIGE’ 
+=== Quick SAIGE Test ===
+The variance ratio file  /tmp/saige_quick_test.varianceRatio.txt  already exists. IsOverwriteVarianceRatioFile=TRUE so the file will be overwritten
+4  threads will be used  
+WARNING: Genetic variants needs to be ordered by chromosome and position in the Plink file
+chromosomeStartIndexVec:  0 9988 NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA 
+chromosomeEndIndexVec:  9987 9999 NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA 
+1000  samples have genotypes
+formula is  y~ 1 
+1000  samples have non-missing phenotypes
+1000  samples will be used for analysis
+    IID X.Intercept. y IndexPheno IndexGeno
+1   1a1            1 0          1         1
+113 1a2            1 0          2         2
+224 1a3            1 0          3         3
+335 1a4            1 0          4         4
+446 1a5            1 0          5         5
+557 1a6            1 0          6         6
+[1] "No covariate is included so isCovariateOffset = FALSE"
+geno.g_minMACVarRatio 20
+geno.g_maxMACVarRatio -1
+Markers in the Plink file with MAF <  0.01  will be removed before constructing GRM
+Markers in the Plink file with missing rate >  0.15  will be removed before constructing GRM
+y  is a binary trait
+[1] "formula.new"
+y ~ 1
+<environment: 0x7fcd6e186d30>
+[1] "head(data.new)"
+    IID X.Intercept. y IndexPheno IndexGeno covoffset
+1   1a1            1 0          1         1         0
+113 1a2            1 0          2         2         0
+224 1a3            1 0          3         3         0
+335 1a4            1 0          4         4         0
+446 1a5            1 0          5         5         0
+557 1a6            1 0          6         6         0
+glm:
+
+Call:  glm(formula = formula.new, family = binomial, data = data.new)
+
+Coefficients:
+(Intercept)  
+      -2.22  
+
+Degrees of Freedom: 999 Total (i.e. Null);  999 Residual
+Null Deviance:	    641.3 
+Residual Deviance: 641.3 	AIC: 643.3
+
+Call:
+glm(formula = formula.new, family = binomial, data = data.new)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -2.2196     0.1064  -20.87   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 641.33  on 999  degrees of freedom
+Residual deviance: 641.33  on 999  degrees of freedom
+AIC: 643.33
+
+Number of Fisher Scoring iterations: 4
+
+Start fitting the NULL GLMM
+   user  system elapsed 
+  0.753   0.153   0.962 
+   user  system elapsed 
+  0.801   0.154   1.010 
+[1] "Start reading genotype plink file here"
+nbyte: 250
+nbyte: 250
+reserve: 2520000
+
+M: 10000, N: 1000
+setgeno mark1
+setgeno mark2
+8737 markers with MAF >= 0.01 and missing rate <= 0.15
+time: 78.248
+[1] "Genotype reading is done"
+WARNING: Genetic variants needs to be ordered by chromosome and position in the Plink file
+chromosomeStartIndexVec:  0 8727 NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA 
+chromosomeEndIndexVec:  8726 8736 NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA 
+inital tau is  1 0.5 
+iter from getPCG1ofSigmaAndVector 4
+iter from getPCG1ofSigmaAndVector 3
+Tau:
+[1] 1.0 0.5
+Fixed-effect coefficients:
+          [,1]
+[1,] -2.219728
+
+===== R getAIScore DEBUG =====
+tau: [1, 0.5]
+|Y| (norm): 114.17
+|w| (norm): 2.85453
+|Sigma_iY| (norm): 10.9491
+|Sigma_iX| (frobenius): 2.79518
+|cov| (frobenius): 0.0113133
+Y[0:5]: -3.30964 -3.43864 -3.46742 -3.48649 -3.31975
+w[0:5]: 0.0898943 0.0799748 0.0778993 0.076551 0.0890792
+Sigma_iY[0:5]: -0.293775 -0.283195 -0.284437 -0.282803 -0.295074
+|PY| (norm): 9.06068
+|APY| (norm): 11.9483
+PY[0:5]: -0.0734924 -0.0604847 -0.057124 -0.0552372 -0.0721746
+APY[0:5]: 0.0490699 -0.245067 -0.321284 -0.364017 0.0192813
+YPAPY: 76.1695
+=============================
+iter from getPCG1ofSigmaAndVector 3
+
+===== R GetTrace DEBUG (first vector) =====
+|Au| (norm): 44.0502
+|Pu| (norm): 2.73772
+Au[0:5]: 0.0656346 1.62937 2.09297 2.07341 1.2385
+Pu[0:5]: 0.0879709 0.0739701 0.0709167 0.0696662 0.0829954
+uVec[0:5]: 1 1 1 1 1
+dot(Au, Pu): 79.8181
+tau[1]: 0.5
+============================================
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 4
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3

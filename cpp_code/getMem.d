@@ -1,0 +1,1 @@
+getMem.o: getMem.cpp

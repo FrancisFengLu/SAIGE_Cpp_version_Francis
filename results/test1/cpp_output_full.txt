@@ -1,0 +1,751 @@
+plink_prefix: 
+[design] added intercept column, new p=3
+[design] after sex filter: n=1000
+PATH/Users/francis/Desktop/Zhou_lab/SAIGE_gene_pixi/SAIGE/extdata/input/plinkforGRM_1000samples_10kMarkers.bed
+[DEBUG init_global_geno] minMAFforGRM: 0.01, maxMissRateforGRM: 0.15, setKinDiagtoOne: 0
+nbyte: 250
+nbyte: 250
+reserve: 2520000
+
+M: 10000, N: 1000
+setgeno mark1
+setgeno mark2
+9588 markers with MAF >= 0.01 and missing rate <= 0.15
+X dimensions: 1000 x 3
+iter from getPCG1ofSigmaAndVector 4
+iter from getPCG1ofSigmaAndVector 4
+iter from getPCG1ofSigmaAndVector 4
+iter from getPCG1ofSigmaAndVector 4
+Finished getCoefficients_cpp
+
+===== C++ getAIScore_cpp DEBUG =====
+tau: [1, 0.5]
+|Y| (norm): 247.585
+|w| (norm): 5.16656
+|Sigma_iY| (norm): 13.6423
+|Sigma_iX| (frobenius): 7.58084
+|cov| (frobenius): 0.0388212
+Y[0:5]: -4.45477 -3.45428 -2.64849 -2.00585 -4.10293
+w[0:5]: 0.0306117 0.0788414 0.158444 0.249296 0.0429438
+Sigma_iY[0:5]: -0.136217 -0.266476 -0.395631 -0.472934 -0.181282
+|PY| (norm): 9.15039
+|APY| (norm): 11.7244
+PY[0:5]: -0.11957 -0.174668 -0.124896 0.173088 -0.144905
+APY[0:5]: -0.162513 -0.288774 -0.401434 -0.300145 -0.0893631
+YPAPY: 75.7417
+=====================================
+=== Entering saige::GetTrace ===
+Loaded 30 vectors from /tmp/random_vectors_seed200.csv
+GetTrace: n=1000 p=3 nrun=30
+DEBUG GetTrace: generating rademacher_vec...
+Using preloaded vector 0
+DEBUG GetTrace: calling getPCG1ofSigmaAndVector...
+iter from getPCG1ofSigmaAndVector 4
+DEBUG GetTrace: PCG done, computing Pu...
+DEBUG GetTrace: calling getCrossprodMatAndKin...
+DEBUG GetTrace: getCrossprodMatAndKin done
+
+===== C++ GetTrace DEBUG (first vector) =====
+|Au| (norm): 44.0421
+|Pu| (norm): 4.72085
+Au[0:5]: 2.30291 1.63095 2.50934 2.49094 1.2063
+Pu[0:5]: 0.0227853 0.0661924 0.13409 0.228208 0.0367224
+uVec[0:5]: 1 1 1 1 1
+dot(Au, Pu): 127.601
+tau[1]: 0.5
+=============================================
+Using preloaded vector 1
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 2
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 3
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 4
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 5
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 6
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 7
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 8
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 9
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 10
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 11
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 12
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 13
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 14
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 15
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 16
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 17
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 18
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 19
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 20
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 21
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 22
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 23
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 24
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 25
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 26
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 27
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 28
+iter from getPCG1ofSigmaAndVector 4
+Using preloaded vector 29
+iter from getPCG1ofSigmaAndVector 4
+iter from getPCG1ofSigmaAndVector 4
+Finished getAI
+
+========== C++ ITERATION 0 ==========
+tau_before_update: [1, 0.5]
+YPAPY: 75.7417
+Trace: 127.492
+score (YPAPY - Trace): -51.7504
+AI: 14.2045
+Dtau (score/AI): -3.64325
+step: 0.125
+tau1_new: 0.0445941
+alpha: [-1.90271, 0.558771, 0.590178]
+tau_after_update: [1, 0.0445941]
+rc_tau: 0.806608 (converge if < 0.02)
+==========================================
+
+X dimensions: 1000 x 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 2
+iter from getPCG1ofSigmaAndVector 2
+iter from getPCG1ofSigmaAndVector 2
+Finished getCoefficients_cpp
+
+===== C++ getAIScore_cpp DEBUG =====
+tau: [1, 0.0445941]
+|Y| (norm): 97.0443
+|w| (norm): 4.75867
+|Sigma_iY| (norm): 12.717
+|Sigma_iX| (frobenius): 8.02053
+|cov| (frobenius): 0.0439274
+Y[0:5]: -2.09418 -2.42934 -2.84987 -3.62812 -2.18857
+w[0:5]: 0.236807 0.187867 0.134269 0.0671785 0.2229
+Sigma_iY[0:5]: -0.492635 -0.453598 -0.379871 -0.242263 -0.486585
+|PY| (norm): 8.97838
+|APY| (norm): 13.0619
+PY[0:5]: -0.273052 -0.146084 -0.073432 -0.0206048 -0.2255
+APY[0:5]: -0.372071 -0.281526 -0.442095 -0.517782 -0.133504
+YPAPY: 83.9221
+=====================================
+=== Entering saige::GetTrace ===
+GetTrace: n=1000 p=3 nrun=30
+DEBUG GetTrace: generating rademacher_vec...
+Using preloaded vector 0
+DEBUG GetTrace: calling getPCG1ofSigmaAndVector...
+iter from getPCG1ofSigmaAndVector 2
+DEBUG GetTrace: PCG done, computing Pu...
+DEBUG GetTrace: calling getCrossprodMatAndKin...
+DEBUG GetTrace: getCrossprodMatAndKin done
+
+===== C++ GetTrace DEBUG (first vector) =====
+|Au| (norm): 44.0421
+|Pu| (norm): 4.71111
+Au[0:5]: 2.30291 1.63095 2.50934 2.49094 1.2063
+Pu[0:5]: 0.21603 0.172253 0.122244 0.0612129 0.204568
+uVec[0:5]: 1 1 1 1 1
+dot(Au, Pu): 133.959
+tau[1]: 0.0445941
+=============================================
+Using preloaded vector 1
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 2
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 3
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 4
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 5
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 6
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 7
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 8
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 9
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 10
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 11
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 12
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 13
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 14
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 15
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 16
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 17
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 18
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 19
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 20
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 21
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 22
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 23
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 24
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 25
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 26
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 27
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 28
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 29
+iter from getPCG1ofSigmaAndVector 2
+iter from getPCG1ofSigmaAndVector 2
+Finished getAI
+
+========== C++ ITERATION 1 ==========
+tau_before_update: [1, 0.0445941]
+YPAPY: 83.9221
+Trace: 137.62
+score (YPAPY - Trace): -53.6981
+AI: 26.3887
+Dtau (score/AI): -2.03489
+step: 0.015625
+tau1_new: 0.012799
+alpha: [-2.62408, 0.636962, 0.736577]
+tau_after_update: [1, 0.012799]
+rc_tau: 0.410827 (converge if < 0.02)
+==========================================
+
+X dimensions: 1000 x 3
+iter from getPCG1ofSigmaAndVector 2
+iter from getPCG1ofSigmaAndVector 2
+iter from getPCG1ofSigmaAndVector 2
+iter from getPCG1ofSigmaAndVector 2
+Finished getCoefficients_cpp
+
+===== C++ getAIScore_cpp DEBUG =====
+tau: [1, 0.012799]
+|Y| (norm): 132.152
+|w| (norm): 3.4079
+|Sigma_iY| (norm): 10.9913
+|Sigma_iX| (frobenius): 6.17809
+|cov| (frobenius): 0.071498
+Y[0:5]: -2.32127 -2.83333 -3.38517 -4.33514 -2.48103
+w[0:5]: 0.203357 0.136144 0.0839623 0.0343637 0.180663
+Sigma_iY[0:5]: -0.471057 -0.385123 -0.283699 -0.148728 -0.447819
+|PY| (norm): 9.03469
+|APY| (norm): 13.2632
+PY[0:5]: -0.279857 -0.14599 -0.0743577 -0.0231596 -0.227157
+APY[0:5]: -0.381377 -0.283835 -0.449406 -0.527652 -0.134521
+YPAPY: 85.832
+=====================================
+=== Entering saige::GetTrace ===
+GetTrace: n=1000 p=3 nrun=30
+DEBUG GetTrace: generating rademacher_vec...
+Using preloaded vector 0
+DEBUG GetTrace: calling getPCG1ofSigmaAndVector...
+iter from getPCG1ofSigmaAndVector 2
+DEBUG GetTrace: PCG done, computing Pu...
+DEBUG GetTrace: calling getCrossprodMatAndKin...
+DEBUG GetTrace: getCrossprodMatAndKin done
+
+===== C++ GetTrace DEBUG (first vector) =====
+|Au| (norm): 44.0421
+|Pu| (norm): 3.38784
+Au[0:5]: 2.30291 1.63095 2.50934 2.49094 1.2063
+Pu[0:5]: 0.191569 0.125328 0.0754497 0.0297735 0.168979
+uVec[0:5]: 1 1 1 1 1
+dot(Au, Pu): 90.1077
+tau[1]: 0.012799
+=============================================
+Using preloaded vector 1
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 2
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 3
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 4
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 5
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 6
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 7
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 8
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 9
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 10
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 11
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 12
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 13
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 14
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 15
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 16
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 17
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 18
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 19
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 20
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 21
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 22
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 23
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 24
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 25
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 26
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 27
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 28
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 29
+iter from getPCG1ofSigmaAndVector 2
+iter from getPCG1ofSigmaAndVector 2
+Finished getAI
+
+========== C++ ITERATION 2 ==========
+tau_before_update: [1, 0.012799]
+YPAPY: 85.832
+Trace: 93.2286
+score (YPAPY - Trace): -7.39654
+AI: 19.608
+Dtau (score/AI): -0.377221
+step: 0.03125
+tau1_new: 0.00101082
+alpha: [-2.92425, 0.728361, 0.882936]
+tau_after_update: [1, 0.00101082]
+rc_tau: 0.348661 (converge if < 0.02)
+==========================================
+
+X dimensions: 1000 x 3
+iter from getPCG1ofSigmaAndVector 2
+iter from getPCG1ofSigmaAndVector 1
+iter from getPCG1ofSigmaAndVector 2
+iter from getPCG1ofSigmaAndVector 1
+Finished getCoefficients_cpp
+
+===== C++ getAIScore_cpp DEBUG =====
+tau: [1, 0.00101082]
+|Y| (norm): 157.006
+|w| (norm): 3.12944
+|Sigma_iY| (norm): 10.5448
+|Sigma_iX| (frobenius): 5.85847
+|cov| (frobenius): 0.0876173
+Y[0:5]: -2.33074 -2.92986 -3.57639 -4.68029 -2.51661
+w[0:5]: 0.201979 0.125476 0.0704732 0.0245877 0.175794
+Sigma_iY[0:5]: -0.470677 -0.367582 -0.252004 -0.115063 -0.442369
+|PY| (norm): 9.04913
+|APY| (norm): 13.312
+PY[0:5]: -0.282223 -0.145751 -0.0743754 -0.0239289 -0.227719
+APY[0:5]: -0.38415 -0.2839 -0.451021 -0.530114 -0.134927
+YPAPY: 86.3009
+=====================================
+=== Entering saige::GetTrace ===
+GetTrace: n=1000 p=3 nrun=30
+DEBUG GetTrace: generating rademacher_vec...
+Using preloaded vector 0
+DEBUG GetTrace: calling getPCG1ofSigmaAndVector...
+iter from getPCG1ofSigmaAndVector 1
+DEBUG GetTrace: PCG done, computing Pu...
+DEBUG GetTrace: calling getCrossprodMatAndKin...
+DEBUG GetTrace: getCrossprodMatAndKin done
+
+===== C++ GetTrace DEBUG (first vector) =====
+|Au| (norm): 44.0421
+|Pu| (norm): 3.11216
+Au[0:5]: 2.30291 1.63095 2.50934 2.49094 1.2063
+Pu[0:5]: 0.192188 0.115064 0.062433 0.020576 0.16518
+uVec[0:5]: 1 1 1 1 1
+dot(Au, Pu): 78.7757
+tau[1]: 0.00101082
+=============================================
+Using preloaded vector 1
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 2
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 3
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 4
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 5
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 6
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 7
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 8
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 9
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 10
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 11
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 12
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 13
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 14
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 15
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 16
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 17
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 18
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 19
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 20
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 21
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 22
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 23
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 24
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 25
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 26
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 27
+iter from getPCG1ofSigmaAndVector 2
+Using preloaded vector 28
+iter from getPCG1ofSigmaAndVector 1
+Using preloaded vector 29
+iter from getPCG1ofSigmaAndVector 2
+iter from getPCG1ofSigmaAndVector 1
+Finished getAI
+
+========== C++ ITERATION 3 ==========
+tau_before_update: [1, 0.00101082]
+YPAPY: 86.3009
+Trace: 81.8936
+score (YPAPY - Trace): 4.40728
+AI: 17.9356
+Dtau (score/AI): 0.245728
+step: 1
+tau1_new: 0.246739
+alpha: [-2.96954, 0.744187, 0.911364]
+tau_after_update: [1, 0.246739]
+rc_tau: 0.917753 (converge if < 0.02)
+==========================================
+
+X dimensions: 1000 x 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+Finished getCoefficients_cpp
+
+===== C++ getAIScore_cpp DEBUG =====
+tau: [1, 0.246739]
+|Y| (norm): 161.658
+|w| (norm): 3.10335
+|Sigma_iY| (norm): 10.2516
+|Sigma_iX| (frobenius): 5.66466
+|cov| (frobenius): 0.0918859
+Y[0:5]: -2.32645 -2.93872 -3.60091 -4.73089 -2.51595
+w[0:5]: 0.202603 0.124531 0.0688935 0.0234035 0.175884
+Sigma_iY[0:5]: -0.452428 -0.3556 -0.240205 -0.107633 -0.433845
+|PY| (norm): 8.78851
+|APY| (norm): 12.5137
+PY[0:5]: -0.266544 -0.138343 -0.0672729 -0.0209205 -0.22328
+APY[0:5]: -0.354385 -0.256229 -0.412962 -0.485518 -0.133937
+YPAPY: 78.4403
+=====================================
+=== Entering saige::GetTrace ===
+GetTrace: n=1000 p=3 nrun=30
+DEBUG GetTrace: generating rademacher_vec...
+Using preloaded vector 0
+DEBUG GetTrace: calling getPCG1ofSigmaAndVector...
+iter from getPCG1ofSigmaAndVector 3
+DEBUG GetTrace: PCG done, computing Pu...
+DEBUG GetTrace: calling getCrossprodMatAndKin...
+DEBUG GetTrace: getCrossprodMatAndKin done
+
+===== C++ GetTrace DEBUG (first vector) =====
+|Au| (norm): 44.0421
+|Pu| (norm): 2.98679
+Au[0:5]: 2.30291 1.63095 2.50934 2.49094 1.2063
+Pu[0:5]: 0.181408 0.110601 0.0576869 0.0186371 0.158766
+uVec[0:5]: 1 1 1 1 1
+dot(Au, Pu): 74.1313
+tau[1]: 0.246739
+=============================================
+Using preloaded vector 1
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 2
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 3
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 4
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 5
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 6
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 7
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 8
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 9
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 10
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 11
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 12
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 13
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 14
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 15
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 16
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 17
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 18
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 19
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 20
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 21
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 22
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 23
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 24
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 25
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 26
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 27
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 28
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 29
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+Finished getAI
+
+========== C++ ITERATION 4 ==========
+tau_before_update: [1, 0.246739]
+YPAPY: 78.4403
+Trace: 76.9293
+score (YPAPY - Trace): 1.51099
+AI: 14.5149
+Dtau (score/AI): 0.104099
+step: 1
+tau1_new: 0.350839
+alpha: [-2.97281, 0.74973, 0.916016]
+tau_after_update: [1, 0.350839]
+rc_tau: 0.168561 (converge if < 0.02)
+==========================================
+
+X dimensions: 1000 x 3
+iter from getPCG1ofSigmaAndVector 4
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+Finished getCoefficients_cpp
+
+===== C++ getAIScore_cpp DEBUG =====
+tau: [1, 0.350839]
+|Y| (norm): 162.217
+|w| (norm): 3.11049
+|Sigma_iY| (norm): 10.1591
+|Sigma_iX| (frobenius): 5.61379
+|cov| (frobenius): 0.0926324
+Y[0:5]: -2.32055 -2.93579 -3.60281 -4.74152 -2.51059
+w[0:5]: 0.203461 0.124843 0.0687725 0.0231619 0.176613
+Sigma_iY[0:5]: -0.446013 -0.352261 -0.236974 -0.105627 -0.431102
+|PY| (norm): 8.68716
+|APY| (norm): 12.2099
+PY[0:5]: -0.260522 -0.135629 -0.0646299 -0.0198284 -0.221346
+APY[0:5]: -0.343118 -0.245913 -0.398621 -0.468678 -0.133321
+YPAPY: 75.5277
+=====================================
+=== Entering saige::GetTrace ===
+GetTrace: n=1000 p=3 nrun=30
+DEBUG GetTrace: generating rademacher_vec...
+Using preloaded vector 0
+DEBUG GetTrace: calling getPCG1ofSigmaAndVector...
+iter from getPCG1ofSigmaAndVector 3
+DEBUG GetTrace: PCG done, computing Pu...
+DEBUG GetTrace: calling getCrossprodMatAndKin...
+DEBUG GetTrace: getCrossprodMatAndKin done
+
+===== C++ GetTrace DEBUG (first vector) =====
+|Au| (norm): 44.0421
+|Pu| (norm): 2.9546
+Au[0:5]: 2.30291 1.63095 2.50934 2.49094 1.2063
+Pu[0:5]: 0.177754 0.109498 0.0563494 0.0181154 0.156854
+uVec[0:5]: 1 1 1 1 1
+dot(Au, Pu): 72.8846
+tau[1]: 0.350839
+=============================================
+Using preloaded vector 1
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 2
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 3
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 4
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 5
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 6
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 7
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 8
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 9
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 10
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 11
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 12
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 13
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 14
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 15
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 16
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 17
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 18
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 19
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 20
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 21
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 22
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 23
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 24
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 25
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 26
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 27
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 28
+iter from getPCG1ofSigmaAndVector 3
+Using preloaded vector 29
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+Finished getAI
+
+========== C++ ITERATION 5 ==========
+tau_before_update: [1, 0.350839]
+YPAPY: 75.5277
+Trace: 75.5758
+score (YPAPY - Trace): -0.0481186
+AI: 13.4318
+Dtau (score/AI): -0.00358244
+step: 1
+tau1_new: 0.347256
+alpha: [-2.97365, 0.751707, 0.917476]
+tau_after_update: [1, 0.347256]
+rc_tau: 0.00498882 (converge if < 0.02)
+==========================================
+
+=== CONVERGED at iteration 5 ===
+[NullModelEngine] glmm solver Called-b
+[NullModelEngine] glmm solver Called
+NullModelEngine Called
+VarianceRatioEngine Called
+
+=== DEBUG GRM Diagonal ===
+MminMAF (number of markers): 9588
+Sample 1: raw=9611.29, normalized=1.00243
+Sample 2: raw=10386.7, normalized=1.0833
+Sample 3: raw=9891.85, normalized=1.03169
+Sample 4: raw=10121.4, normalized=1.05563
+Sample 5: raw=9642.53, normalized=1.00569
+
+=== DEBUG: ptrsubSampleInGeno for samples 1-5 ===
+subSampleInGeno size: 1000
+Sample 1 -> FAM index 1
+Sample 2 -> FAM index 2
+Sample 3 -> FAM index 3
+Sample 4 -> FAM index 4
+Sample 5 -> FAM index 5
+
+=== DEBUG: Samples 1-5 genotype distributions ===
+Sample 1: 0=254, 1=1273, 2=8061
+Sample 2: 0=220, 1=1392, 2=7976
+Sample 3: 0=230, 1=1340, 2=8018
+Sample 4: 0=243, 1=1314, 2=8031
+Sample 5: 0=215, 1=1317, 2=8056
+=========================
+
+GRM diagonal output: /tmp/cpp_test_10k.grm_diag.txt (1000 values)
+== SAIGE Null Fit Completed ==
+Model artifact: /tmp/cpp_test_10k.nullmodel.json
+Variance ratio: /tmp/cpp_test_10k.variance_ratio.tsv
+LOCO: off  LowMem: no

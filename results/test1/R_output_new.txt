@@ -1,0 +1,548 @@
+Warning messages:
+1: replacing previous import ‘data.table::first’ by ‘dplyr::first’ when loading ‘SAIGE’ 
+2: replacing previous import ‘data.table::last’ by ‘dplyr::last’ when loading ‘SAIGE’ 
+3: replacing previous import ‘data.table::between’ by ‘dplyr::between’ when loading ‘SAIGE’ 
+=== Quick SAIGE Test ===
+The variance ratio file  /tmp/saige_quick_test.varianceRatio.txt  already exists. IsOverwriteVarianceRatioFile=TRUE so the file will be overwritten
+4  threads will be used  
+WARNING: Genetic variants needs to be ordered by chromosome and position in the Plink file
+chromosomeStartIndexVec:  0 9988 NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA 
+chromosomeEndIndexVec:  9987 9999 NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA 
+1000  samples have genotypes
+formula is  y~ 1 
+1000  samples have non-missing phenotypes
+1000  samples will be used for analysis
+    IID X.Intercept. y IndexPheno IndexGeno
+1   1a1            1 0          1         1
+113 1a2            1 0          2         2
+224 1a3            1 0          3         3
+335 1a4            1 0          4         4
+446 1a5            1 0          5         5
+557 1a6            1 0          6         6
+[1] "No covariate is included so isCovariateOffset = FALSE"
+geno.g_minMACVarRatio 20
+geno.g_maxMACVarRatio -1
+Markers in the Plink file with MAF <  0.01  will be removed before constructing GRM
+Markers in the Plink file with missing rate >  0.15  will be removed before constructing GRM
+y  is a binary trait
+[1] "formula.new"
+y ~ 1
+<environment: 0x7fb4448233f8>
+[1] "head(data.new)"
+    IID X.Intercept. y IndexPheno IndexGeno covoffset
+1   1a1            1 0          1         1         0
+113 1a2            1 0          2         2         0
+224 1a3            1 0          3         3         0
+335 1a4            1 0          4         4         0
+446 1a5            1 0          5         5         0
+557 1a6            1 0          6         6         0
+glm:
+
+Call:  glm(formula = formula.new, family = binomial, data = data.new)
+
+Coefficients:
+(Intercept)  
+      -2.22  
+
+Degrees of Freedom: 999 Total (i.e. Null);  999 Residual
+Null Deviance:	    641.3 
+Residual Deviance: 641.3 	AIC: 643.3
+
+Call:
+glm(formula = formula.new, family = binomial, data = data.new)
+
+Coefficients:
+            Estimate Std. Error z value Pr(>|z|)    
+(Intercept)  -2.2196     0.1064  -20.87   <2e-16 ***
+---
+Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
+
+(Dispersion parameter for binomial family taken to be 1)
+
+    Null deviance: 641.33  on 999  degrees of freedom
+Residual deviance: 641.33  on 999  degrees of freedom
+AIC: 643.33
+
+Number of Fisher Scoring iterations: 4
+
+Start fitting the NULL GLMM
+   user  system elapsed 
+  0.767   0.108   0.844 
+   user  system elapsed 
+  0.813   0.108   0.890 
+[1] "Start reading genotype plink file here"
+nbyte: 250
+nbyte: 250
+reserve: 2520000
+
+M: 10000, N: 1000
+setgeno mark1
+setgeno mark2
+8723 markers with MAF >= 0.01 and missing rate <= 0.15
+time: 79.149
+[1] "Genotype reading is done"
+WARNING: Genetic variants needs to be ordered by chromosome and position in the Plink file
+chromosomeStartIndexVec:  0 8713 NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA 
+chromosomeEndIndexVec:  8712 8722 NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA 
+inital tau is  1 0.5 
+iter from getPCG1ofSigmaAndVector 4
+iter from getPCG1ofSigmaAndVector 3
+Tau:
+[1] 1.0 0.5
+Fixed-effect coefficients:
+          [,1]
+[1,] -2.219747
+
+===== R getAIScore DEBUG =====
+tau: [1, 0.5]
+|Y| (norm): 114.157
+|w| (norm): 2.85442
+|Sigma_iY| (norm): 10.9487
+|Sigma_iX| (frobenius): 2.79518
+|cov| (frobenius): 0.0113134
+Y[0:5]: -3.30868 -3.43105 -3.47732 -3.489 -3.3039
+w[0:5]: 0.0899717 0.0805304 0.0771967 0.0763753 0.0903601
+Sigma_iY[0:5]: -0.293862 -0.283917 -0.28355 -0.282644 -0.296641
+|PY| (norm): 9.06018
+|APY| (norm): 11.9396
+PY[0:5]: -0.0735603 -0.0612014 -0.0561199 -0.0549524 -0.0737231
+APY[0:5]: 0.051288 -0.228183 -0.343339 -0.369772 0.0550147
+YPAPY: 76.2964
+=============================
+iter from getPCG1ofSigmaAndVector 3
+
+===== R GetTrace DEBUG (first vector) =====
+|Au| (norm): 44.1944
+|Pu| (norm): 2.73766
+Au[0:5]: 0.0872753 1.66212 1.87942 2.06412 1.28154
+Pu[0:5]: 0.0879749 0.0742232 0.0707846 0.0693424 0.0841147
+uVec[0:5]: 1 1 1 1 1
+dot(Au, Pu): 79.8727
+tau[1]: 0.5
+============================================
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 4
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+Saving 30 random vectors to /tmp/random_vectors_seed200.csv
+Random vectors saved successfully!
+iter from getPCG1ofSigmaAndVector 3
+Variance component estimates:
+[1] 1.0000000 0.4987043
+
+Iteration  1 1 0.4987043 :
+tau0_v1:  1 0.4987043 
+iter from getPCG1ofSigmaAndVector 4
+iter from getPCG1ofSigmaAndVector 3
+Tau:
+[1] 1.0000000 0.4987043
+Fixed-effect coefficients:
+          [,1]
+[1,] -2.219747
+Updating fix effect coeffcieints took
+   user  system elapsed 
+  0.065   0.001   0.017 
+
+===== R getAIScore DEBUG =====
+tau: [1, 0.498704]
+|Y| (norm): 114.176
+|w| (norm): 2.85414
+|Sigma_iY| (norm): 10.9494
+|Sigma_iX| (frobenius): 2.79518
+|cov| (frobenius): 0.0113133
+Y[0:5]: -3.30873 -3.43082 -3.47698 -3.48864 -3.30394
+w[0:5]: 0.0899684 0.0805471 0.0772207 0.0764003 0.0903566
+Sigma_iY[0:5]: -0.293864 -0.28394 -0.283573 -0.282669 -0.296637
+|PY| (norm): 9.06092
+|APY| (norm): 11.9428
+PY[0:5]: -0.0736056 -0.0612743 -0.056206 -0.0550404 -0.0737696
+APY[0:5]: 0.0512969 -0.228278 -0.343429 -0.369889 0.0550604
+YPAPY: 76.3257
+=============================
+iter from getPCG1ofSigmaAndVector 3
+
+===== R GetTrace DEBUG (first vector) =====
+|Au| (norm): 44.1943
+|Pu| (norm): 2.73769
+Au[0:5]: 0.0872754 1.66212 1.87942 2.06412 1.28154
+Pu[0:5]: 0.0879727 0.0742489 0.0708165 0.0693768 0.0841224
+uVec[0:5]: 1 1 1 1 1
+dot(Au, Pu): 79.8874
+tau[1]: 0.498704
+============================================
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 4
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+Saving 30 random vectors to /tmp/random_vectors_seed200.csv
+Random vectors saved successfully!
+iter from getPCG1ofSigmaAndVector 3
+
+========== R (pixi) ITERATION ==========
+tau_before_update: [1, 0.498704]
+YPAPY: 76.3257
+Trace: 81.4936
+score (YPAPY - Trace): -5.16784
+AI: 13.8022
+Dtau (score/AI): -0.374421
+step: 1
+tau_after_update: [1, 0.124283]
+==========================================
+Updating variance component estimate took
+   user  system elapsed 
+  1.122   0.003   0.284 
+[1] 0.0000000 0.5823153
+tau:  1 0.124283 
+tau0:  1 0.4987043 
+
+Iteration  2 1 0.124283 :
+tau0_v1:  1 0.124283 
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 2
+Tau:
+[1] 1.000000 0.124283
+Fixed-effect coefficients:
+          [,1]
+[1,] -2.212442
+Updating fix effect coeffcieints took
+   user  system elapsed 
+  0.049   0.000   0.012 
+
+===== R getAIScore DEBUG =====
+tau: [1, 0.124283]
+|Y| (norm): 122.198
+|w| (norm): 2.81579
+|Sigma_iY| (norm): 10.6367
+|Sigma_iX| (frobenius): 2.84974
+|cov| (frobenius): 0.0112306
+Y[0:5]: -3.31676 -3.35068 -3.36249 -3.36629 -3.3141
+w[0:5]: 0.0893199 0.0866267 0.0857058 0.0854117 0.0895338
+Sigma_iY[0:5]: -0.297475 -0.274467 -0.266729 -0.264706 -0.298936
+|PY| (norm): 9.27333
+|APY| (norm): 12.7091
+PY[0:5]: -0.123067 -0.117116 -0.114952 -0.114327 -0.123476
+APY[0:5]: 0.0431439 -0.250097 -0.345402 -0.376708 0.06636
+YPAPY: 83.596
+=============================
+iter from getPCG1ofSigmaAndVector 3
+
+===== R GetTrace DEBUG (first vector) =====
+|Au| (norm): 44.1943
+|Pu| (norm): 2.78512
+Au[0:5]: 0.0872753 1.66212 1.87942 2.06412 1.28154
+Pu[0:5]: 0.0869601 0.0830897 0.0820912 0.0816434 0.0860168
+uVec[0:5]: 1 1 1 1 1
+dot(Au, Pu): 85.1198
+tau[1]: 0.124283
+============================================
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+iter from getPCG1ofSigmaAndVector 3
+Saving 30 random vectors to /tmp/random_vectors_seed200.csv
+Random vectors saved successfully!
+iter from getPCG1ofSigmaAndVector 2
+
+========== R (pixi) ITERATION ==========
+tau_before_update: [1, 0.124283]
+YPAPY: 83.596
+Trace: 86.5355
+score (YPAPY - Trace): -2.93951
+AI: 14.6928
+Dtau (score/AI): -0.200065
+step: 1
+tau_after_update: [1, 0]
+==========================================
+Updating variance component estimate took
+   user  system elapsed 
+  1.112   0.003   0.282 
+[1] 0.0000000 0.8613835
+tau:  1 0 
+tau0:  1 0.124283 
+
+Final  1 0 :
+iter from getPCG1ofSigmaAndVector 1
+iter from getPCG1ofSigmaAndVector 1
+Tau:
+[1] 1 0
+Fixed-effect coefficients:
+          [,1]
+[1,] -2.218545
+t_end_null - t_begin, fitting the NULL model without LOCO took
+   user  system elapsed 
+  4.843   0.085   1.046 
+leave chromosome  1  out
+iter from getPCG1ofSigmaAndVector 1
+iter from getPCG1ofSigmaAndVector 1
+Tau:
+[1] 1 0
+Fixed-effect coefficients:
+         [,1]
+[1,] -2.21965
+Updating fix effect coeffcieints and model residuals took
+   user  system elapsed 
+  0.001   0.000   0.000 
+leave chromosome  2  out
+iter from getPCG1ofSigmaAndVector 1
+iter from getPCG1ofSigmaAndVector 1
+Tau:
+[1] 1 0
+Fixed-effect coefficients:
+          [,1]
+[1,] -2.219644
+Updating fix effect coeffcieints and model residuals took
+   user  system elapsed 
+      0       0       0 
+   user  system elapsed 
+  5.713   0.194   1.993 
+t_end - t_begin, fitting the NULL model took
+   user  system elapsed 
+  4.946   0.086   1.149 
+[1] 10000
+[1] 1
+WARNING: Genetic variants needs to be ordered by chromosome and position in the Plink file
+chromosomeStartIndexVec:  0 8713 NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA 
+chromosomeEndIndexVec:  8712 8722 NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA NA 
+Start estimating variance ratios
+
+Family: binomial 
+Link function: logit 
+
+iter from getPCG1ofSigmaAndVector 1
+length(MACvector):  8723 
+length(MACvector_forVarRatio):  927 
+Only one variance ratio will be estimated using randomly selected markers with MAC >= 20
+332 th marker in geno  1 
+MAC:  83 
+G0 0 1 1 0 0 0 1 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+338 th marker in geno  1 
+MAC:  62 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+792 th marker in geno  1 
+MAC:  635 
+G0 0 1 1 0 0 2 1 0 1 1 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+877 th marker in geno  1 
+MAC:  37 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+194 th marker in geno  1 
+MAC:  184 
+G0 0 0 0 0 1 0 0 1 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+811 th marker in geno  1 
+MAC:  64 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+248 th marker in geno  1 
+MAC:  64 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+238 th marker in geno  1 
+MAC:  186 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+717 th marker in geno  1 
+MAC:  187 
+G0 0 1 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+434 th marker in geno  1 
+MAC:  161 
+G0 0 1 0 1 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+771 th marker in geno  1 
+MAC:  49 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+168 th marker in geno  1 
+MAC:  895 
+G0 0 2 1 1 2 1 2 1 1 2 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+197 th marker in geno  1 
+MAC:  137 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+91 th marker in geno  1 
+MAC:  67 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+183 th marker in geno  1 
+MAC:  854 
+G0 0 1 1 1 1 0 2 1 1 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+425 th marker in geno  1 
+MAC:  24 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+669 th marker in geno  1 
+MAC:  884 
+G0 1 1 0 2 0 0 0 0 1 1 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+260 th marker in geno  1 
+MAC:  79 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+510 th marker in geno  1 
+MAC:  58 
+G0 0 0 0 0 0 1 0 0 1 1 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+551 th marker in geno  1 
+MAC:  714 
+G0 1 1 1 1 1 0 1 0 1 1 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+927 th marker in geno  1 
+MAC:  68 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  2 
+iter from getPCG1ofSigmaAndVector 1
+198 th marker in geno  1 
+MAC:  31 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+683 th marker in geno  1 
+MAC:  133 
+G0 0 0 0 0 0 1 0 0 0 1 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+188 th marker in geno  1 
+MAC:  70 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+509 th marker in geno  1 
+MAC:  192 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+229 th marker in geno  1 
+MAC:  56 
+G0 0 0 0 0 0 1 0 0 1 1 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+780 th marker in geno  1 
+MAC:  127 
+G0 1 0 1 0 0 0 1 1 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+821 th marker in geno  1 
+MAC:  105 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+28 th marker in geno  1 
+MAC:  27 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+496 th marker in geno  1 
+MAC:  20 
+G0 0 0 0 0 0 0 0 0 0 0 
+CHR  1 
+iter from getPCG1ofSigmaAndVector 1
+CV for variance ratio estimate using  30  markers is  1.958067e-09  <  0.001 
+varRatio_null 0.9999999 
+varRatio_null_noXadj 0.9999999 
+         V1          V2 V3
+1 0.9999999        null  1
+2 0.9999999 null_noXadj  1
+closed the plinkFile!
+
+=== Test Complete ===
