@@ -226,7 +226,10 @@ static std::string default_model_path(const std::string& prefix) {
   return prefix + ".nullmodel.json"; // JSON stub; replace with your serializer
 }
 
-FitNullResult NullModelEngine::run(const Design& design_in) {
+FitNullResult NullModelEngine::run(const Design& design_in_const) {
+  // Make a mutable copy so we can update X if QR transform is used
+  Design design_in = design_in_const;
+
   if (design_in.n <= 0) throw std::invalid_argument("Design.n must be > 0");
   if (design_in.p < 0)  throw std::invalid_argument("Design.p must be >= 0");
   if (design_in.y.size() != static_cast<size_t>(design_in.n)) {
@@ -252,6 +255,7 @@ FitNullResult NullModelEngine::run(const Design& design_in) {
     X_orig = X;
   }
   QRMap qrmap;
+  const int p_orig = design_in.p;  // Store original p before QR might change it
   if (cfg_.covariate_qr && design_in.p > 0) {
 
     X = qr_transform(X, qrmap, design_in.n); // X becomes orthonormal columns (rank cols)
@@ -282,6 +286,19 @@ FitNullResult NullModelEngine::run(const Design& design_in) {
     if (X.rows() > max_rows)
         std::cout << "... (" << X.rows() << " rows total)\n";
       //
+
+    // === UPDATE design_in to use QR-transformed X in GLMM loop (like R does) ===
+    int new_p = static_cast<int>(X.cols());  // may be reduced if rank-deficient
+    design_in.X.resize(design_in.n * new_p);
+    // Copy X (col-major Eigen) to design_in.X (row-major)
+    for (int i = 0; i < design_in.n; ++i) {
+      for (int j = 0; j < new_p; ++j) {
+        design_in.X[i * new_p + j] = X(i, j);
+      }
+    }
+    design_in.p = new_p;
+    std::cout << "[QR] Updated design_in.X to use transformed X ("
+              << design_in.n << " x " << design_in.p << ")\n";
   }
 
   // --- Baseline GLM (on transformed or original X) ---
@@ -384,28 +401,66 @@ FitNullResult NullModelEngine::run(const Design& design_in) {
     if (!g_binary_solver) {
       throw std::runtime_error("Binary/survival GLMM solver not registered. Call register_binary_solver().");
     }
-    // Optional warm start: pass beta_cov to your solver if useful
+    // Optional warm start: pass coefficients matching current X space
     std::vector<double> beta_init;
     if (design_in.p > 0) {
-      beta_init.assign(beta_cov.data(), beta_cov.data() + beta_cov.size());
+      // If QR is enabled, design_in.X is in QR space, so pass glm.beta (QR space)
+      // If QR is disabled, design_in.X is original, so pass beta_cov (original space)
+      if (cfg_.covariate_qr && qrmap.valid) {
+        beta_init.assign(glm.beta.data(), glm.beta.data() + glm.beta.size());
+        std::cout << "[QR] Using glm.beta (QR space) as beta_init for GLMM solver\n";
+      } else {
+        beta_init.assign(beta_cov.data(), beta_cov.data() + beta_cov.size());
+      }
     }
 
     out = g_binary_solver(paths_, cfg_, design_in, offset_glmm, beta_init);
-    log("glmm solver Called-b") ; 
+    log("glmm solver Called-b") ;
   } else {
     if (!g_quant_solver) {
       throw std::runtime_error("Quantitative GLMM solver not registered. Call register_quant_solver().");
     }
     std::vector<double> beta_init;
     if (design_in.p > 0) {
-      beta_init.assign(beta_cov.data(), beta_cov.data() + beta_cov.size());
+      if (cfg_.covariate_qr && qrmap.valid) {
+        beta_init.assign(glm.beta.data(), glm.beta.data() + glm.beta.size());
+        std::cout << "[QR] Using glm.beta (QR space) as beta_init for GLMM solver\n";
+      } else {
+        beta_init.assign(beta_cov.data(), beta_cov.data() + beta_cov.size());
+      }
     }
     out = g_quant_solver(paths_, cfg_, design_in, offset_glmm, beta_init);
   }
 
   // debug
-  log("glmm solver Called") ; 
+  log("glmm solver Called") ;
   //
+
+  // === Back-transform alpha from QR space to original space ===
+  if (cfg_.covariate_qr && qrmap.valid && !out.alpha.empty()) {
+    std::cout << "[QR] Back-transforming alpha from QR space to original space\n";
+    std::cout << "[QR] alpha in QR space: [";
+    for (size_t i = 0; i < out.alpha.size(); ++i) {
+      std::cout << out.alpha[i];
+      if (i < out.alpha.size() - 1) std::cout << ", ";
+    }
+    std::cout << "]\n";
+
+    Eigen::VectorXd alpha_qr = Eigen::Map<Eigen::VectorXd>(out.alpha.data(), out.alpha.size());
+    Eigen::VectorXd alpha_orig = qr_backtransform_beta(alpha_qr, qrmap, p_orig, design_in.n);
+
+    out.alpha.resize(p_orig);
+    for (int i = 0; i < p_orig; ++i) {
+      out.alpha[i] = alpha_orig[i];
+    }
+
+    std::cout << "[QR] alpha in original space: [";
+    for (size_t i = 0; i < out.alpha.size(); ++i) {
+      std::cout << out.alpha[i];
+      if (i < out.alpha.size() - 1) std::cout << ", ";
+    }
+    std::cout << "]\n";
+  }
 
   // --- Attach offsets (ensure returned result has them) ---
   if (out.offset.empty()) {
