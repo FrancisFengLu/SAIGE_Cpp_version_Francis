@@ -98,6 +98,7 @@ public:
 	float maxMissingRate;
 
 	std::vector< std::pair<int, int> > indiceVec;
+	std::vector<float> kinValueVecSparse;  // kinship values for sparse GRM pairs
 	arma::ivec xout;
         arma::ivec yout;
 	//int Mmafge1perc;
@@ -1470,6 +1471,27 @@ void Get_MultiMarkersBySample_StdGeno_Mat(){
                 while(flag == 0){
 //              std::cout << "createSparseKin1e" << std::endl;
                 for(size_t i=Start_idx; i< Start_idx+(geno.m_size_of_esi); i++){
+                        // DEBUG: Check bounds before .at() access
+                        if(k == 0 && i == Start_idx) {
+                            std::cout << "[DEBUG Get_MultiMarkers] k=" << k
+                                      << " indexOfVectorPointer=" << indexOfVectorPointer
+                                      << " genoVecofPointers.size()=" << geno.genoVecofPointers.size()
+                                      << " i=" << i
+                                      << " vector_size=" << (indexOfVectorPointer < geno.genoVecofPointers.size() ? geno.genoVecofPointers[indexOfVectorPointer]->size() : -1)
+                                      << std::endl;
+                        }
+                        if(indexOfVectorPointer >= geno.genoVecofPointers.size()) {
+                            std::cerr << "[ERROR] indexOfVectorPointer=" << indexOfVectorPointer
+                                      << " >= genoVecofPointers.size()=" << geno.genoVecofPointers.size()
+                                      << " at k=" << k << std::endl;
+                            throw std::out_of_range("indexOfVectorPointer out of bounds");
+                        }
+                        if(i >= geno.genoVecofPointers[indexOfVectorPointer]->size()) {
+                            std::cerr << "[ERROR] i=" << i
+                                      << " >= vector.size()=" << geno.genoVecofPointers[indexOfVectorPointer]->size()
+                                      << " at k=" << k << " indexOfVectorPointer=" << indexOfVectorPointer << std::endl;
+                            throw std::out_of_range("i out of bounds in genoVecofPointers");
+                        }
                         geno1 = (geno.genoVecofPointers)[indexOfVectorPointer]->at(i);
                         //std::cout << "createSparseKin1f" << std::endl;
 
@@ -1920,40 +1942,70 @@ void setupSparseGRM(int r, arma::umat & locationMatinR, arma::vec & valueVecinR)
 void build_sparse_grm_in_place(double relatedness_cutoff,
                                double min_maf, double max_miss)
 {
+  std::cout << "[DEBUG build_sparse_grm_in_place] START" << std::endl;
+  std::cout << "[DEBUG] relatedness_cutoff=" << relatedness_cutoff
+            << " min_maf=" << min_maf << " max_miss=" << max_miss << std::endl;
+
   setminMAFforGRM(static_cast<float>(min_maf));
   setmaxMissingRateforGRM(static_cast<float>(max_miss));
   setRelatednessCutoff(static_cast<float>(relatedness_cutoff));
 
   // choose markers (MAF QC)
+  std::cout << "[DEBUG] Step 1: getQCdMarkerIndex()..." << std::endl;
   std::vector<bool> keep = getQCdMarkerIndex();
-  arma::ivec sub; sub.set_size(std::count(keep.begin(), keep.end(), true));
-  { int k=0; for (int i=0;i<(int)keep.size();++i) if (keep[i]) sub[k++] = i; }
+  int nKeep = std::count(keep.begin(), keep.end(), true);
+  std::cout << "[DEBUG] Markers passing QC: " << nKeep << " / " << keep.size() << std::endl;
+
+  // FIX BUG #3: Use COMPACTED indices [0, 1, 2, ..., nKeep-1]
+  // NOT original indices, because genoVecofPointers/alleleFreqVec/invstdvVec
+  // are stored at compacted indices during loading (SNPIdx_new)
+  arma::ivec sub; sub.set_size(nKeep);
+  for (int i = 0; i < nKeep; ++i) sub[i] = i;  // compacted indices
+
+  std::cout << "[DEBUG] Step 2: setSubMarkerIndex()..." << std::endl;
   setSubMarkerIndex(sub);
+  std::cout << "[DEBUG] subMarkerIndex.n_elem=" << sub.n_elem
+            << " Nnomissing=" << geno.getNnomissing() << std::endl;
+  std::cout << "[DEBUG] stdGenoMultiMarkersMat dimensions after setSubMarkerIndex: "
+            << geno.stdGenoMultiMarkersMat.n_rows << " x " << geno.stdGenoMultiMarkersMat.n_cols << std::endl;
 
   // std-geno blocks for pair screening
+  std::cout << "[DEBUG] Step 3: Get_MultiMarkersBySample_StdGeno_Mat()..." << std::endl;
+  std::cout << "[DEBUG] genoVecofPointers.size()=" << geno.genoVecofPointers.size()
+            << " numMarkersofEachArray=" << geno.numMarkersofEachArray
+            << " m_size_of_esi=" << geno.m_size_of_esi << std::endl;
   Get_MultiMarkersBySample_StdGeno_Mat();
+  std::cout << "[DEBUG] After Get_MultiMarkersBySample_StdGeno_Mat: matrix "
+            << geno.stdGenoMultiMarkersMat.n_rows << " x " << geno.stdGenoMultiMarkersMat.n_cols << std::endl;
 
-  // related pairs
+  // related pairs (FIX: kinship values are now computed and stored in findIndiceRelatedSample)
+  std::cout << "[DEBUG] Step 4: findIndiceRelatedSample()..." << std::endl;
   findIndiceRelatedSample();
+  std::cout << "[DEBUG] findIndiceRelatedSample() COMPLETED" << std::endl;
   int npairs = (int)geno.indiceVec.size();
+  std::cout << "[DEBUG] npairs (related sample pairs found)=" << npairs << std::endl;
+  std::cout << "[DEBUG] kinValueVecSparse.size()=" << geno.kinValueVecSparse.size() << std::endl;
 
-  // accumulate kinship across markers for those pairs
-  arma::fvec kin(npairs, arma::fill::zeros);
-  parallelcalsparseGRM(kin);
+  // FIX: Use kinship values already computed in findIndiceRelatedSample
+  // (parallelcalsparseGRM was using m_OneSNP_Geno which isn't set up here)
 
-  // assemble COO + add diagonal = 1.0
+  // assemble COO + add diagonal = 1.0 (store both triangles for symmetry)
   const int n  = geno.getNnomissing();
-  const int nz = npairs + n;
+  const int nz = 2*npairs + n;  // both (i,j) and (j,i) + diagonal
   arma::umat loc(2, nz); arma::vec val(nz);
   for (int t=0; t<npairs; ++t) {
     loc(0,t) = (unsigned)geno.indiceVec[t].first;
     loc(1,t) = (unsigned)geno.indiceVec[t].second;
-    val(t)   = (double)kin[t];
+    val(t)   = (double)geno.kinValueVecSparse[t];
+    // Store symmetric entry (j,i)
+    loc(0, npairs+t) = (unsigned)geno.indiceVec[t].second;
+    loc(1, npairs+t) = (unsigned)geno.indiceVec[t].first;
+    val(npairs+t)    = (double)geno.kinValueVecSparse[t];
   }
   for (int i=0; i<n; ++i) {
-    loc(0, npairs+i) = i;
-    loc(1, npairs+i) = i;
-    val(   npairs+i) = 1.0;
+    loc(0, 2*npairs+i) = i;
+    loc(1, 2*npairs+i) = i;
+    val(   2*npairs+i) = 1.0;
   }
   setupSparseGRM(n, loc, val);
 }
@@ -2028,10 +2080,11 @@ struct indicesRelatedSamples : public RcppParallel::Worker {
 
   int  Ntotal;
   std::vector< std::pair<int, int> > &output;
+  std::vector<float> &kinValues;  // FIX: Also store kinship values
   std::mutex output_mutex;
 
-  indicesRelatedSamples(int Ntotal, std::vector< std::pair<int, int> > &output) :
-    Ntotal(Ntotal), output(output) {}
+  indicesRelatedSamples(int Ntotal, std::vector< std::pair<int, int> > &output, std::vector<float> &kinValues) :
+    Ntotal(Ntotal), output(output), kinValues(kinValues) {}
 
 
   void operator()(std::size_t begin, size_t end) {
@@ -2044,11 +2097,23 @@ struct indicesRelatedSamples : public RcppParallel::Worker {
                         j = Ntotal - j - 1;
       }
       //std::cout << "i,j,k debug: " << i << " " << j << " " << k << std::endl;
+      // DEBUG: Check matrix column bounds before arma::dot
+      if(i >= (int)geno.stdGenoMultiMarkersMat.n_cols || j >= (int)geno.stdGenoMultiMarkersMat.n_cols) {
+          std::cerr << "[ERROR findIndiceRelatedSample] i=" << i << " j=" << j
+                    << " n_cols=" << geno.stdGenoMultiMarkersMat.n_cols
+                    << " n_rows=" << geno.stdGenoMultiMarkersMat.n_rows
+                    << " k=" << k << " Ntotal=" << Ntotal << std::endl;
+      }
+      if(i < 0 || j < 0) {
+          std::cerr << "[ERROR findIndiceRelatedSample] NEGATIVE INDEX i=" << i << " j=" << j
+                    << " k=" << k << " Ntotal=" << Ntotal << std::endl;
+      }
       float kinValueTemp = arma::dot((geno.stdGenoMultiMarkersMat).col(i), (geno.stdGenoMultiMarkersMat).col(j));
       kinValueTemp = kinValueTemp/m_M_Submarker;
       if(kinValueTemp >=  geno.relatednessCutoff) {
         std::lock_guard<std::mutex> lock(output_mutex);
         output.push_back( std::pair<int, int>(i, j) );
+        kinValues.push_back(kinValueTemp);  // FIX: Store kinship value
       }
     }
   }
@@ -2078,11 +2143,13 @@ void printComb(int N){
 // INTERNAL: Utility function to identify related samples based on kinship threshold
 void findIndiceRelatedSample(){
 
-  int Ntotal = geno.getNnomissing(); 
+  int Ntotal = geno.getNnomissing();
 //  tbb::concurrent_vector< std::pair<float, float> > output;
 
 //  indicesRelatedSamples indicesRelatedSamples(Ntotal,output);
-  indicesRelatedSamples indicesRelatedSamples(Ntotal,geno.indiceVec);
+  geno.indiceVec.clear();  // Clear before populating
+  geno.kinValueVecSparse.clear();  // Clear kinship values
+  indicesRelatedSamples indicesRelatedSamples(Ntotal, geno.indiceVec, geno.kinValueVecSparse);
 
   long int Ntotal2 = (long int)Ntotal;
 
